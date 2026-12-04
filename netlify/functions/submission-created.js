@@ -36,7 +36,7 @@ ${bodyHtml}
 <tr><td style="padding:0 26px 24px;font-family:Georgia,serif;font-size:13px;line-height:1.6;color:#6C6556;border-top:1px solid #E5DBC7;padding-top:18px;">
   Elijah Acquafredda<br>
   Founder, Duval Local Harvest<br>
-  <a href="mailto:elijah@duvallocalharvest.com" style="color:#9C7322;text-decoration:none;">elijah@duvallocalharvest.com</a> &nbsp;&middot;&nbsp;
+  <a href="mailto:info@duvallocalharvest.com" style="color:#9C7322;text-decoration:none;">info@duvallocalharvest.com</a> &nbsp;&middot;&nbsp;
   <a href="https://duvallocalharvest.com" style="color:#9C7322;text-decoration:none;">duvallocalharvest.com</a>
 </td></tr>
 </table></td></tr></table></body></html>`;
@@ -114,7 +114,7 @@ exports.handler = async (event) => {
       body: JSON.stringify({
         from: process.env.DLH_FROM,
         to: [to],
-        reply_to: 'elijah@duvallocalharvest.com',
+        reply_to: 'info@duvallocalharvest.com',
         subject: msg.subject,
         html: msg.html
       })
