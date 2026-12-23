@@ -74,6 +74,32 @@ function restaurantEmail(name) {
   };
 }
 
+// Convening interest forms (Apple 8.5, Dec 2026): /convening/ has two forms,
+// "convening-farmer" and "convening-restaurant". They belong to the Duval Food Policy
+// Council's event, not to DLH enrollment, so the person who filled one in gets NO
+// welcome email. Instead a copy of the answers goes to the DLH inbox.
+const CONVENING_FORMS = { 'convening-farmer': 'Farmer & Grower', 'convening-restaurant': 'Restaurant & Food Business' };
+const WELCOME_FORMS = ['farm-enrollment', 'restaurant-enrollment', 'retail-enrollment'];
+const NOTICE_TO = 'info@duvallocalharvest.com';
+const SKIP_FIELDS = ['form-name', 'bot-field', 'ip', 'user_agent', 'referrer'];
+
+function conveningNotice(formName, data) {
+  const who = String(data['Your name'] || '').trim() || 'someone';
+  const org = String(data['Farm or garden name'] || data['Business'] || '').trim();
+  const rows = Object.keys(data)
+    .filter((k) => SKIP_FIELDS.indexOf(k) === -1 && String(data[k] == null ? '' : data[k]).trim() !== '')
+    .map((k) => `<tr><td style="padding:6px 10px 6px 0;vertical-align:top;color:#6C6556;font-size:13px;width:44%;">${ESC(k)}</td>` +
+                `<td style="padding:6px 0;vertical-align:top;font-size:14px;">${ESC(data[k]).replace(/\n/g, '<br>')}</td></tr>`)
+    .join('');
+  return {
+    subject: `Convening form: ${CONVENING_FORMS[formName]} - ${who}${org ? ', ' + org : ''}`.slice(0, 180),
+    html: `<div style="font-family:Arial,Helvetica,sans-serif;color:#29251F;">
+<p style="margin:0 0 12px;font-size:15px;"><b>${ESC(CONVENING_FORMS[formName])} Interest Form</b>, sent from duvallocalharvest.com/convening</p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%;max-width:640px;">${rows}</table>
+</div>`
+  };
+}
+
 const EMAIL_RE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
 
 function todayKey() {
@@ -88,6 +114,32 @@ exports.handler = async (event) => {
     const formName = payload.form_name || data['form-name'] || '';
     const to = String(data.email || '').trim().toLowerCase();
     const name = String(data.contact_name || '').trim().split(/\s+/)[0] || '';
+
+    if (CONVENING_FORMS[formName]) {
+      if (!process.env.RESEND_API_KEY || !process.env.DLH_FROM) {
+        console.error('Convening form received but RESEND_API_KEY or DLH_FROM is not set; the answers are still in Netlify Forms. form=' + formName);
+        return { statusCode: 200, body: 'convening: stored, notice not sent' };
+      }
+      const notice = conveningNotice(formName, data);
+      const mail = { from: process.env.DLH_FROM, to: [NOTICE_TO], subject: notice.subject, html: notice.html };
+      const replyTo = String(data['Email'] || data.email || '').trim().toLowerCase();
+      if (replyTo && EMAIL_RE.test(replyTo) && replyTo.length <= 254) mail.reply_to = replyTo;
+      const sent = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { 'Authorization': 'Bearer ' + process.env.RESEND_API_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify(mail)
+      });
+      if (!sent.ok) {
+        console.error('Convening notice failed', sent.status, await sent.text());
+        return { statusCode: 200, body: 'convening: stored, notice error logged' };
+      }
+      console.log('Convening notice sent', formName);
+      return { statusCode: 200, body: 'convening notice sent' };
+    }
+    if (WELCOME_FORMS.indexOf(formName) === -1) {
+      console.log('No welcome email for this form. form=' + formName);
+      return { statusCode: 200, body: 'no welcome for this form' };
+    }
 
     if (!to || !EMAIL_RE.test(to) || to.length > 254) {
       console.log('Rejected: invalid or missing email. form=' + formName);

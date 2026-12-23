@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Restaurant & Farmer Convening sign-up (Apple 8.5, Dec 2026). The same questions as the two printed interest forms.
+     Both forms below are plain HTML so Netlify can see them when the site deploys; answers are collected by Netlify Forms. -->
+<title>Restaurant &amp; Farmer Convening | Duval Food Policy Council</title>
+<meta name="description" content="In March 2027 the Duval Food Policy Council is getting local farmers and restaurants together at City Hall in Jacksonville. Tell us what you need. Five minutes.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://duvallocalharvest.com/convening/">
+<meta property="og:title" content="Restaurant &amp; Farmer Convening">
+<meta property="og:site_name" content="Duval Local Harvest">
+<meta property="og:url" content="https://duvallocalharvest.com/convening/">
+<meta property="og:description" content="Local farmers and restaurants, together at City Hall in March 2027. Tell us what you need.">
+<meta property="og:image" content="https://duvallocalharvest.com/dlh-logo.png">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="/dlh-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+  :root{--forest:#2E4A34;--forest-deep:#233B2B;--gold:#9C7322;--gold-soft:#B89043;--cream:#FAF6EE;--card:#F4EEDF;--ink:#29251F;--muted:#6C6556;--line:#E5DBC7;--white:#FFFFFF}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:'Young Serif',Georgia,serif;color:var(--ink);background:var(--cream);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--forest)}
+  .cv-bar{height:8px;background:var(--forest)}
+  .cv-wrap{max-width:640px;margin:0 auto;padding:26px 18px 60px}
+  .cv-eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--forest);font-family:Arial,Helvetica,sans-serif;font-weight:700}
+  h1{font-size:clamp(28px,7vw,40px);line-height:1.15;color:var(--forest-deep);margin:10px 0 14px;font-weight:400}
+  .cv-lede{font-size:17px;color:var(--ink)}
+  .cv-pick{margin:26px 0 8px;font-size:15px;color:var(--muted)}
+  .cv-tabs{display:flex;flex-direction:column;gap:10px}
+  .cv-tab{font:inherit;font-size:17px;text-align:left;padding:16px 18px;border:1.5px solid var(--line);border-radius:10px;background:var(--white);color:var(--forest-deep);cursor:pointer}
+  .cv-tab[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#fff}
+  .cv-form[hidden],.cv-done[hidden],.cv-tabs[hidden]{display:none}
+  .cv-form{margin-top:30px}
+  .cv-h2{font-size:22px;font-weight:400;color:var(--forest-deep);margin-bottom:6px}
+  .cv-set{border:0;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+  .cv-set legend{font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--forest);padding-right:10px}
+  .cv-field{margin-top:14px}
+  .cv-field label,.cv-other label{display:block;font-family:Arial,Helvetica,sans-serif;font-size:13.5px;color:var(--muted);margin-bottom:5px}
+  input[type=text],input[type=email],input[type=tel],textarea{width:100%;font:inherit;font-family:Arial,Helvetica,sans-serif;font-size:16px;color:var(--ink);background:var(--white);border:1.5px solid var(--line);border-radius:8px;padding:12px 12px}
+  textarea{min-height:88px;resize:vertical;line-height:1.45}
+  input:focus,textarea:focus{outline:none;border-color:var(--gold-soft);box-shadow:0 0 0 3px rgba(184,144,67,.18)}
+  .cv-q{margin-top:26px}
+  .cv-qt{font-size:17px;line-height:1.35;color:var(--forest-deep)}
+  .cv-n{color:var(--gold)}
+  .cv-hint{font-family:Arial,Helvetica,sans-serif;font-size:12.5px;font-style:italic;color:var(--muted);margin:3px 0 0}
+  .cv-q textarea{margin-top:10px}
+  .cv-opts{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+  .cv-opt{display:flex;align-items:center;gap:12px;font-family:Arial,Helvetica,sans-serif;font-size:16px;padding:12px 14px;min-height:48px;background:var(--white);border:1.5px solid var(--line);border-radius:8px;cursor:pointer}
+  .cv-opt input{width:20px;height:20px;flex:none;accent-color:var(--forest)}
+  .cv-opt:has(input:checked){border-color:var(--forest);background:#EEF3E8}
+  .cv-other{margin-top:10px}
+  .cv-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .cv-send{display:block;width:100%;margin-top:34px;padding:17px;font:inherit;font-size:18px;color:#fff;background:var(--forest);border:0;border-radius:10px;cursor:pointer}
+  .cv-send:hover{background:var(--forest-deep)}
+  .cv-send:disabled{opacity:.55;cursor:default}
+  .cv-err{margin-top:18px;padding:12px 14px;border-radius:8px;background:#F8E9E6;color:#8C2F2F;font-family:Arial,Helvetica,sans-serif;font-size:15px}
+  .cv-foot{margin-top:18px;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:var(--muted);text-align:center}
+  .cv-done{margin-top:30px;padding:34px 24px;text-align:center;background:var(--card);border:1.5px solid var(--forest);border-radius:12px}
+  .cv-done h2{font-size:26px;font-weight:400;color:var(--forest-deep);margin-bottom:8px}
+  .cv-done p{color:var(--muted);font-size:16px}
+  .cv-again{font:inherit;font-size:15px;color:var(--forest);background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px}
+  .cv-home{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-family:Arial,Helvetica,sans-serif;font-size:13.5px;color:var(--muted);text-align:center}
+  @media(min-width:560px){.cv-tabs{flex-direction:row}.cv-tab{flex:1;text-align:center}.cv-opts{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="cv-bar"></div>
+<main class="cv-wrap">
+  <div class="cv-eyebrow">Duval Food Policy Council &middot; Restaurant &amp; Farmer Convening</div>
+  <h1>Farmers and restaurants, in one room.</h1>
+  <p class="cv-lede">In March 2027 the Duval Food Policy Council is getting local farmers and restaurants together at City Hall so they can meet and start buying from each other. Before we plan it, we want to hear from you. This takes about five minutes.</p>
+
+  <p class="cv-pick" id="cv-pick">Which one are you?</p>
+  <div class="cv-tabs" role="group" aria-labelledby="cv-pick">
+    <button class="cv-tab" type="button" id="tab-farm" aria-pressed="false" aria-controls="form-farm">I&#x27;m a farmer or grower</button>
+    <button class="cv-tab" type="button" id="tab-restaurant" aria-pressed="false" aria-controls="form-restaurant">I&#x27;m a restaurant or food business</button>
+  </div>
+
+<form class="cv-form" id="form-farm" name="convening-farmer" method="POST" action="/convening/" data-netlify="true" netlify-honeypot="bot-field" hidden novalidate>
+<input type="hidden" name="form-name" value="convening-farmer">
+<p class="cv-hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<h2 class="cv-h2">Farmer &amp; Grower Interest Form</h2>
+<fieldset class="cv-set"><legend>About you</legend>
+<div class="cv-field"><label for="farm-your-name">Your name</label><input id="farm-your-name" name="Your name" type="text" autocomplete="name"></div>
+<div class="cv-field"><label for="farm-farm-or-garden-name">Farm or garden name</label><input id="farm-farm-or-garden-name" name="Farm or garden name" type="text" autocomplete="organization"></div>
+<div class="cv-field"><label for="farm-email">Email</label><input id="farm-email" name="Email" type="email" autocomplete="email" inputmode="email" autocapitalize="off"></div>
+<div class="cv-field"><label for="farm-phone">Phone</label><input id="farm-phone" name="Phone" type="tel" autocomplete="tel"></div>
+<div class="cv-field"><label for="farm-city-or-county-and-state">City or county, and state</label><input id="farm-city-or-county-and-state" name="City or county and state" type="text" autocomplete="address-level2"></div>
+</fieldset>
+<fieldset class="cv-set"><legend>Your farm</legend>
+<div class="cv-q" id="farm-q1"><p class="cv-qt"><span class="cv-n">1.</span> What kind of operation are you?</p>
+<p class="cv-hint">Pick one.</p>
+<div class="cv-opts" role="group" aria-label="What kind of operation are you?">
+<label class="cv-opt"><input type="radio" name="01 What kind of operation are you" value="Farm or ranch"><span>Farm or ranch</span></label>
+<label class="cv-opt"><input type="radio" name="01 What kind of operation are you" value="Market garden or urban farm"><span>Market garden or urban farm</span></label>
+<label class="cv-opt"><input type="radio" name="01 What kind of operation are you" value="Community garden"><span>Community garden</span></label>
+<label class="cv-opt"><input type="radio" name="01 What kind of operation are you" value="School garden"><span>School garden</span></label>
+<label class="cv-opt"><input type="radio" name="01 What kind of operation are you" value="Beekeeper"><span>Beekeeper</span></label>
+<label class="cv-opt"><input type="radio" name="01 What kind of operation are you" value="Group that works with farmers"><span>Group that works with farmers</span></label>
+<label class="cv-opt"><input type="radio" name="01 What kind of operation are you" value="Other"><span>Other</span></label>
+</div>
+<div class="cv-other"><label for="farm-q1-other">Other:</label><input id="farm-q1-other" name="01 What kind of operation are you - write-in" type="text" autocomplete="off"></div>
+</div>
+<div class="cv-q" id="farm-q2"><p class="cv-qt"><span class="cv-n">2.</span> What do you grow or raise?</p>
+<p class="cv-hint">Check any that fit.</p>
+<div class="cv-opts" role="group" aria-label="What do you grow or raise?">
+<label class="cv-opt"><input type="checkbox" data-many="02 What do you grow or raise" value="Vegetables"><span>Vegetables</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="02 What do you grow or raise" value="Fruit"><span>Fruit</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="02 What do you grow or raise" value="Herbs"><span>Herbs</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="02 What do you grow or raise" value="Microgreens"><span>Microgreens</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="02 What do you grow or raise" value="Mushrooms"><span>Mushrooms</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="02 What do you grow or raise" value="Flowers"><span>Flowers</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="02 What do you grow or raise" value="Eggs"><span>Eggs</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="02 What do you grow or raise" value="Poultry"><span>Poultry</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="02 What do you grow or raise" value="Meat"><span>Meat</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="02 What do you grow or raise" value="Dairy"><span>Dairy</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="02 What do you grow or raise" value="Seafood"><span>Seafood</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="02 What do you grow or raise" value="Honey"><span>Honey</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="02 What do you grow or raise" value="Plants or trees"><span>Plants or trees</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="02 What do you grow or raise" value="Value-added products"><span>Value-added products</span></label>
+<input type="hidden" name="02 What do you grow or raise" value="">
+</div>
+<div class="cv-other"><label for="farm-q2-other">Other:</label><input id="farm-q2-other" name="02 What do you grow or raise - write-in" type="text" autocomplete="off"></div>
+</div>
+<div class="cv-q" id="farm-q3"><p class="cv-qt"><span class="cv-n">3.</span> What will you have to sell this spring, March to May?</p>
+<textarea name="03 What will you have to sell this spring March to May" rows="3" aria-label="What will you have to sell this spring, March to May?"></textarea>
+</div>
+<div class="cv-q" id="farm-q4"><p class="cv-qt"><span class="cv-n">4.</span> How do you sell it now?</p>
+<p class="cv-hint">Check any that fit.</p>
+<div class="cv-opts" role="group" aria-label="How do you sell it now?">
+<label class="cv-opt"><input type="checkbox" data-many="04 How do you sell it now" value="Farmers markets"><span>Farmers markets</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="04 How do you sell it now" value="Restaurants"><span>Restaurants</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="04 How do you sell it now" value="CSA"><span>CSA</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="04 How do you sell it now" value="Wholesale or grocery"><span>Wholesale or grocery</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="04 How do you sell it now" value="Online"><span>Online</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="04 How do you sell it now" value="On-farm stand"><span>On-farm stand</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="04 How do you sell it now" value="Duval Local Harvest"><span>Duval Local Harvest</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="04 How do you sell it now" value="We give it away"><span>We give it away</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="04 How do you sell it now" value="Not selling yet"><span>Not selling yet</span></label>
+<input type="hidden" name="04 How do you sell it now" value="">
+</div>
+<div class="cv-other"><label for="farm-q4-other">Other:</label><input id="farm-q4-other" name="04 How do you sell it now - write-in" type="text" autocomplete="off"></div>
+</div>
+</fieldset>
+<fieldset class="cv-set"><legend>Selling to restaurants</legend>
+<div class="cv-q" id="farm-q5"><p class="cv-qt"><span class="cv-n">5.</span> What would make selling to restaurants worth your time? What would make you walk away?</p>
+<textarea name="05 What would make selling to restaurants worth your time" rows="3" aria-label="What would make selling to restaurants worth your time? What would make you walk away?"></textarea>
+</div>
+<div class="cv-q" id="farm-q6"><p class="cv-qt"><span class="cv-n">6.</span> What headaches would you want this to fix?</p>
+<p class="cv-hint">Check any that fit.</p>
+<div class="cv-opts" role="group" aria-label="What headaches would you want this to fix?">
+<label class="cv-opt"><input type="checkbox" data-many="06 What headaches would you want this to fix" value="Finding buyers"><span>Finding buyers</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="06 What headaches would you want this to fix" value="Never knowing what they&#x27;ll order"><span>Never knowing what they&#x27;ll order</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="06 What headaches would you want this to fix" value="Delivery and driving"><span>Delivery and driving</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="06 What headaches would you want this to fix" value="Cold storage"><span>Cold storage</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="06 What headaches would you want this to fix" value="Washing and packing space"><span>Washing and packing space</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="06 What headaches would you want this to fix" value="Pricing"><span>Pricing</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="06 What headaches would you want this to fix" value="Licenses and certification"><span>Licenses and certification</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="06 What headaches would you want this to fix" value="Getting paid on time"><span>Getting paid on time</span></label>
+<input type="hidden" name="06 What headaches would you want this to fix" value="">
+</div>
+<div class="cv-other"><label for="farm-q6-other">Other:</label><input id="farm-q6-other" name="06 What headaches would you want this to fix - write-in" type="text" autocomplete="off"></div>
+</div>
+<div class="cv-q" id="farm-q7"><p class="cv-qt"><span class="cv-n">7.</span> If a restaurant promised to buy from you before you planted, would you grow more?</p>
+<p class="cv-hint">Pick one.</p>
+<div class="cv-opts" role="group" aria-label="If a restaurant promised to buy from you before you planted, would you grow more?">
+<label class="cv-opt"><input type="radio" name="07 If a restaurant promised to buy from you before you planted would you grow more" value="Yes"><span>Yes</span></label>
+<label class="cv-opt"><input type="radio" name="07 If a restaurant promised to buy from you before you planted would you grow more" value="Maybe, depends on the deal"><span>Maybe, depends on the deal</span></label>
+<label class="cv-opt"><input type="radio" name="07 If a restaurant promised to buy from you before you planted would you grow more" value="No"><span>No</span></label>
+<label class="cv-opt"><input type="radio" name="07 If a restaurant promised to buy from you before you planted would you grow more" value="Not sure"><span>Not sure</span></label>
+</div>
+</div>
+<div class="cv-q" id="farm-q8"><p class="cv-qt"><span class="cv-n">8.</span> What would you need to grow more?</p>
+<p class="cv-hint">Check any that fit.</p>
+<div class="cv-opts" role="group" aria-label="What would you need to grow more?">
+<label class="cv-opt"><input type="checkbox" data-many="08 What would you need to grow more" value="Buyers I can count on"><span>Buyers I can count on</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="08 What would you need to grow more" value="More land"><span>More land</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="08 What would you need to grow more" value="More hands"><span>More hands</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="08 What would you need to grow more" value="Equipment"><span>Equipment</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="08 What would you need to grow more" value="Water"><span>Water</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="08 What would you need to grow more" value="Cold storage"><span>Cold storage</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="08 What would you need to grow more" value="A grant or a cheap loan"><span>A grant or a cheap loan</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="08 What would you need to grow more" value="Training"><span>Training</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="08 What would you need to grow more" value="Nothing. I like the size I am."><span>Nothing. I like the size I am.</span></label>
+<input type="hidden" name="08 What would you need to grow more" value="">
+</div>
+<div class="cv-other"><label for="farm-q8-other">Other:</label><input id="farm-q8-other" name="08 What would you need to grow more - write-in" type="text" autocomplete="off"></div>
+</div>
+<div class="cv-q" id="farm-q9"><p class="cv-qt"><span class="cv-n">9.</span> How would you get your product to restaurants in Jacksonville?</p>
+<p class="cv-hint">Pick one.</p>
+<div class="cv-opts" role="group" aria-label="How would you get your product to restaurants in Jacksonville?">
+<label class="cv-opt"><input type="radio" name="09 How would you get your product to restaurants in Jacksonville" value="I&#x27;d deliver it"><span>I&#x27;d deliver it</span></label>
+<label class="cv-opt"><input type="radio" name="09 How would you get your product to restaurants in Jacksonville" value="I&#x27;d bring it to a market or a drop spot"><span>I&#x27;d bring it to a market or a drop spot</span></label>
+<label class="cv-opt"><input type="radio" name="09 How would you get your product to restaurants in Jacksonville" value="Somebody would have to pick it up"><span>Somebody would have to pick it up</span></label>
+<label class="cv-opt"><input type="radio" name="09 How would you get your product to restaurants in Jacksonville" value="Not sure"><span>Not sure</span></label>
+</div>
+</div>
+<div class="cv-q" id="farm-q10"><p class="cv-qt"><span class="cv-n">10.</span> Would a shared place with a cooler, packing space or a commercial kitchen help you?</p>
+<p class="cv-hint">Pick one.</p>
+<div class="cv-opts" role="group" aria-label="Would a shared place with a cooler, packing space or a commercial kitchen help you?">
+<label class="cv-opt"><input type="radio" name="10 Would a shared place with a cooler packing space or a commercial kitchen help you" value="Yes"><span>Yes</span></label>
+<label class="cv-opt"><input type="radio" name="10 Would a shared place with a cooler packing space or a commercial kitchen help you" value="Maybe"><span>Maybe</span></label>
+<label class="cv-opt"><input type="radio" name="10 Would a shared place with a cooler packing space or a commercial kitchen help you" value="No"><span>No</span></label>
+</div>
+</div>
+</fieldset>
+<fieldset class="cv-set"><legend>The event</legend>
+<div class="cv-q" id="farm-q11"><p class="cv-qt"><span class="cv-n">11.</span> Would you come to the event at City Hall in March?</p>
+<p class="cv-hint">Pick one.</p>
+<div class="cv-opts" role="group" aria-label="Would you come to the event at City Hall in March?">
+<label class="cv-opt"><input type="radio" name="11 Would you come to the event at City Hall in March" value="Yes"><span>Yes</span></label>
+<label class="cv-opt"><input type="radio" name="11 Would you come to the event at City Hall in March" value="Maybe"><span>Maybe</span></label>
+<label class="cv-opt"><input type="radio" name="11 Would you come to the event at City Hall in March" value="No"><span>No</span></label>
+</div>
+</div>
+<div class="cv-q" id="farm-q12"><p class="cv-qt"><span class="cv-n">12.</span> When could you make it?</p>
+<p class="cv-hint">Check any that fit.</p>
+<div class="cv-opts" role="group" aria-label="When could you make it?">
+<label class="cv-opt"><input type="checkbox" data-many="12 When could you make it" value="Weekday morning"><span>Weekday morning</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="12 When could you make it" value="Weekday evening, except Wednesday"><span>Weekday evening, except Wednesday</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="12 When could you make it" value="Saturday evening"><span>Saturday evening</span></label>
+<input type="hidden" name="12 When could you make it" value="">
+</div>
+<div class="cv-other"><label for="farm-q12-other">Or name the day and time that suits you best:</label><input id="farm-q12-other" name="12 When could you make it - write-in" type="text" autocomplete="off"></div>
+</div>
+<div class="cv-q" id="farm-q13"><p class="cv-qt"><span class="cv-n">13.</span> If there&#x27;s a tasting, would you bring samples?</p>
+<p class="cv-hint">Pick one.</p>
+<div class="cv-opts" role="group" aria-label="If there&#x27;s a tasting, would you bring samples?">
+<label class="cv-opt"><input type="radio" name="13 If theres a tasting would you bring samples" value="Yes"><span>Yes</span></label>
+<label class="cv-opt"><input type="radio" name="13 If theres a tasting would you bring samples" value="Maybe"><span>Maybe</span></label>
+<label class="cv-opt"><input type="radio" name="13 If theres a tasting would you bring samples" value="No"><span>No</span></label>
+</div>
+</div>
+<div class="cv-q" id="farm-q14"><p class="cv-qt"><span class="cv-n">14.</span> Who else should be there? Give us names, and a phone or email if you have one.</p>
+<textarea name="14 Who else should be there" rows="3" aria-label="Who else should be there? Give us names, and a phone or email if you have one."></textarea>
+</div>
+<div class="cv-q" id="farm-q15"><p class="cv-qt"><span class="cv-n">15.</span> OK if we give your name and farm to the restaurants that come?</p>
+<p class="cv-hint">Pick one.</p>
+<div class="cv-opts" role="group" aria-label="OK if we give your name and farm to the restaurants that come?">
+<label class="cv-opt"><input type="radio" name="15 OK if we give your name and farm to the restaurants that come" value="Yes"><span>Yes</span></label>
+<label class="cv-opt"><input type="radio" name="15 OK if we give your name and farm to the restaurants that come" value="No"><span>No</span></label>
+</div>
+</div>
+<div class="cv-q" id="farm-q16"><p class="cv-qt"><span class="cv-n">16.</span> Want Duval Local Harvest to get in touch about selling to Jacksonville restaurants?</p>
+<p class="cv-hint">Up to you.</p>
+<div class="cv-opts" role="group" aria-label="Want Duval Local Harvest to get in touch about selling to Jacksonville restaurants?">
+<label class="cv-opt"><input type="radio" name="16 Want Duval Local Harvest to get in touch about selling to Jacksonville restaurants" value="Yes"><span>Yes</span></label>
+<label class="cv-opt"><input type="radio" name="16 Want Duval Local Harvest to get in touch about selling to Jacksonville restaurants" value="No"><span>No</span></label>
+</div>
+</div>
+</fieldset>
+<p class="cv-err" role="alert" hidden></p>
+<button class="cv-send" type="submit">Send it in</button>
+<p class="cv-foot">Questions? Email <a href="mailto:info@duvallocalharvest.com">info@duvallocalharvest.com</a> or call <a href="tel:+19046444769">(904) 644-GROW</a>.</p>
+</form>
+
+<form class="cv-form" id="form-restaurant" name="convening-restaurant" method="POST" action="/convening/" data-netlify="true" netlify-honeypot="bot-field" hidden novalidate>
+<input type="hidden" name="form-name" value="convening-restaurant">
+<p class="cv-hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<h2 class="cv-h2">Restaurant &amp; Food Business Interest Form</h2>
+<fieldset class="cv-set"><legend>About you</legend>
+<div class="cv-field"><label for="restaurant-your-name">Your name</label><input id="restaurant-your-name" name="Your name" type="text" autocomplete="name"></div>
+<div class="cv-field"><label for="restaurant-business">Business</label><input id="restaurant-business" name="Business" type="text" autocomplete="organization"></div>
+<div class="cv-field"><label for="restaurant-your-job-there">Your job there</label><input id="restaurant-your-job-there" name="Your job there" type="text" autocomplete="organization-title"></div>
+<div class="cv-field"><label for="restaurant-email">Email</label><input id="restaurant-email" name="Email" type="email" autocomplete="email" inputmode="email" autocapitalize="off"></div>
+<div class="cv-field"><label for="restaurant-phone">Phone</label><input id="restaurant-phone" name="Phone" type="tel" autocomplete="tel"></div>
+<div class="cv-field"><label for="restaurant-address-or-neighborhood">Address or neighborhood</label><input id="restaurant-address-or-neighborhood" name="Address or neighborhood" type="text" autocomplete="street-address"></div>
+<div class="cv-field"><label for="restaurant-who-orders-produce-and-protein">Who orders your produce and protein, if it isn&#x27;t you?</label><input id="restaurant-who-orders-produce-and-protein" name="Who orders produce and protein" type="text" autocomplete="off"></div>
+<div class="cv-field"><label for="restaurant-best-day-and-time-to-catch-them">Best day and time to catch them</label><input id="restaurant-best-day-and-time-to-catch-them" name="Best day and time to catch them" type="text" autocomplete="off"></div>
+</fieldset>
+<fieldset class="cv-set"><legend>Your business</legend>
+<div class="cv-q" id="restaurant-q1"><p class="cv-qt"><span class="cv-n">1.</span> What kind of business is it?</p>
+<p class="cv-hint">Pick one.</p>
+<div class="cv-opts" role="group" aria-label="What kind of business is it?">
+<label class="cv-opt"><input type="radio" name="01 What kind of business is it" value="Restaurant"><span>Restaurant</span></label>
+<label class="cv-opt"><input type="radio" name="01 What kind of business is it" value="Food truck"><span>Food truck</span></label>
+<label class="cv-opt"><input type="radio" name="01 What kind of business is it" value="Caterer"><span>Caterer</span></label>
+<label class="cv-opt"><input type="radio" name="01 What kind of business is it" value="Bakery"><span>Bakery</span></label>
+<label class="cv-opt"><input type="radio" name="01 What kind of business is it" value="Bar"><span>Bar</span></label>
+<label class="cv-opt"><input type="radio" name="01 What kind of business is it" value="Coffee shop or juice bar"><span>Coffee shop or juice bar</span></label>
+<label class="cv-opt"><input type="radio" name="01 What kind of business is it" value="Grocery or market"><span>Grocery or market</span></label>
+<label class="cv-opt"><input type="radio" name="01 What kind of business is it" value="School, hospital or other institution"><span>School, hospital or other institution</span></label>
+<label class="cv-opt"><input type="radio" name="01 What kind of business is it" value="Other"><span>Other</span></label>
+</div>
+<div class="cv-other"><label for="restaurant-q1-other">Other:</label><input id="restaurant-q1-other" name="01 What kind of business is it - write-in" type="text" autocomplete="off"></div>
+</div>
+<div class="cv-q" id="restaurant-q2"><p class="cv-qt"><span class="cv-n">2.</span> Where do you get your produce and protein now?</p>
+<p class="cv-hint">Check any that fit.</p>
+<div class="cv-opts" role="group" aria-label="Where do you get your produce and protein now?">
+<label class="cv-opt"><input type="checkbox" data-many="02 Where do you get your produce and protein now" value="A big distributor"><span>A big distributor</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="02 Where do you get your produce and protein now" value="A local produce company"><span>A local produce company</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="02 Where do you get your produce and protein now" value="Restaurant supply or club store"><span>Restaurant supply or club store</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="02 Where do you get your produce and protein now" value="Grocery store"><span>Grocery store</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="02 Where do you get your produce and protein now" value="Farmers markets"><span>Farmers markets</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="02 Where do you get your produce and protein now" value="Straight from farms"><span>Straight from farms</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="02 Where do you get your produce and protein now" value="Duval Local Harvest"><span>Duval Local Harvest</span></label>
+<input type="hidden" name="02 Where do you get your produce and protein now" value="">
+</div>
+<div class="cv-other"><label for="restaurant-q2-other">Other:</label><input id="restaurant-q2-other" name="02 Where do you get your produce and protein now - write-in" type="text" autocomplete="off"></div>
+</div>
+<div class="cv-q" id="restaurant-q3"><p class="cv-qt"><span class="cv-n">3.</span> How much of it comes from local farms right now?</p>
+<p class="cv-hint">Pick one.</p>
+<div class="cv-opts" role="group" aria-label="How much of it comes from local farms right now?">
+<label class="cv-opt"><input type="radio" name="03 How much of it comes from local farms right now" value="None"><span>None</span></label>
+<label class="cv-opt"><input type="radio" name="03 How much of it comes from local farms right now" value="Under 10%"><span>Under 10%</span></label>
+<label class="cv-opt"><input type="radio" name="03 How much of it comes from local farms right now" value="10–25%"><span>10–25%</span></label>
+<label class="cv-opt"><input type="radio" name="03 How much of it comes from local farms right now" value="25–50%"><span>25–50%</span></label>
+<label class="cv-opt"><input type="radio" name="03 How much of it comes from local farms right now" value="Over 50%"><span>Over 50%</span></label>
+</div>
+</div>
+<div class="cv-q" id="restaurant-q4"><p class="cv-qt"><span class="cv-n">4.</span> About what do you spend on produce and protein in a month?</p>
+<p class="cv-hint">Pick one.</p>
+<div class="cv-opts" role="group" aria-label="About what do you spend on produce and protein in a month?">
+<label class="cv-opt"><input type="radio" name="04 About what do you spend on produce and protein in a month" value="Under $1,000"><span>Under $1,000</span></label>
+<label class="cv-opt"><input type="radio" name="04 About what do you spend on produce and protein in a month" value="$1,000–5,000"><span>$1,000–5,000</span></label>
+<label class="cv-opt"><input type="radio" name="04 About what do you spend on produce and protein in a month" value="$5,000–15,000"><span>$5,000–15,000</span></label>
+<label class="cv-opt"><input type="radio" name="04 About what do you spend on produce and protein in a month" value="Over $15,000"><span>Over $15,000</span></label>
+<label class="cv-opt"><input type="radio" name="04 About what do you spend on produce and protein in a month" value="I&#x27;d rather not say"><span>I&#x27;d rather not say</span></label>
+</div>
+</div>
+</fieldset>
+<fieldset class="cv-set"><legend>Buying local</legend>
+<div class="cv-q" id="restaurant-q5"><p class="cv-qt"><span class="cv-n">5.</span> What would you buy local every week if you knew it would show up? Name up to five things.</p>
+<textarea name="05 What would you buy local every week if you knew it would show up" rows="3" aria-label="What would you buy local every week if you knew it would show up? Name up to five things."></textarea>
+</div>
+<div class="cv-q" id="restaurant-q6"><p class="cv-qt"><span class="cv-n">6.</span> What would make buying from local farms worth it? What would make you walk away?</p>
+<textarea name="06 What would make buying from local farms worth it" rows="3" aria-label="What would make buying from local farms worth it? What would make you walk away?"></textarea>
+</div>
+<div class="cv-q" id="restaurant-q7"><p class="cv-qt"><span class="cv-n">7.</span> What headaches would you want this to fix?</p>
+<p class="cv-hint">Check any that fit.</p>
+<div class="cv-opts" role="group" aria-label="What headaches would you want this to fix?">
+<label class="cv-opt"><input type="checkbox" data-many="07 What headaches would you want this to fix" value="Supply that comes and goes"><span>Supply that comes and goes</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="07 What headaches would you want this to fix" value="Price"><span>Price</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="07 What headaches would you want this to fix" value="Ordering is a hassle"><span>Ordering is a hassle</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="07 What headaches would you want this to fix" value="Delivery timing"><span>Delivery timing</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="07 What headaches would you want this to fix" value="Quality or sizing"><span>Quality or sizing</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="07 What headaches would you want this to fix" value="Not knowing what&#x27;s in season"><span>Not knowing what&#x27;s in season</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="07 What headaches would you want this to fix" value="Invoices and payment"><span>Invoices and payment</span></label>
+<input type="hidden" name="07 What headaches would you want this to fix" value="">
+</div>
+<div class="cv-other"><label for="restaurant-q7-other">Other:</label><input id="restaurant-q7-other" name="07 What headaches would you want this to fix - write-in" type="text" autocomplete="off"></div>
+</div>
+<div class="cv-q" id="restaurant-q8"><p class="cv-qt"><span class="cv-n">8.</span> If it locked in your supply, would you commit to a standing order ahead of the season?</p>
+<p class="cv-hint">Pick one.</p>
+<div class="cv-opts" role="group" aria-label="If it locked in your supply, would you commit to a standing order ahead of the season?">
+<label class="cv-opt"><input type="radio" name="08 If it locked in your supply would you commit to a standing order ahead of the season" value="Yes"><span>Yes</span></label>
+<label class="cv-opt"><input type="radio" name="08 If it locked in your supply would you commit to a standing order ahead of the season" value="Maybe, depends on the deal"><span>Maybe, depends on the deal</span></label>
+<label class="cv-opt"><input type="radio" name="08 If it locked in your supply would you commit to a standing order ahead of the season" value="No"><span>No</span></label>
+</div>
+</div>
+<div class="cv-q" id="restaurant-q9"><p class="cv-qt"><span class="cv-n">9.</span> How would ordering and delivery have to work for you?</p>
+<p class="cv-hint">Check any that fit.</p>
+<div class="cv-opts" role="group" aria-label="How would ordering and delivery have to work for you?">
+<label class="cv-opt"><input type="checkbox" data-many="09 How would ordering and delivery have to work for you" value="Order by text or phone"><span>Order by text or phone</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="09 How would ordering and delivery have to work for you" value="Order online or in an app"><span>Order online or in an app</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="09 How would ordering and delivery have to work for you" value="Delivered to my kitchen"><span>Delivered to my kitchen</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="09 How would ordering and delivery have to work for you" value="I&#x27;d pick up at a market or a drop spot"><span>I&#x27;d pick up at a market or a drop spot</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="09 How would ordering and delivery have to work for you" value="One delivery and one bill for several farms"><span>One delivery and one bill for several farms</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="09 How would ordering and delivery have to work for you" value="Time to pay after delivery"><span>Time to pay after delivery</span></label>
+<input type="hidden" name="09 How would ordering and delivery have to work for you" value="">
+</div>
+<div class="cv-other"><label for="restaurant-q9-other">Other:</label><input id="restaurant-q9-other" name="09 How would ordering and delivery have to work for you - write-in" type="text" autocomplete="off"></div>
+</div>
+<div class="cv-q" id="restaurant-q10"><p class="cv-qt"><span class="cv-n">10.</span> Would you use a shared commissary or food hub (storage, prep space, a pickup spot)?</p>
+<p class="cv-hint">Pick one.</p>
+<div class="cv-opts" role="group" aria-label="Would you use a shared commissary or food hub (storage, prep space, a pickup spot)?">
+<label class="cv-opt"><input type="radio" name="10 Would you use a shared commissary or food hub storage prep space a pickup spot" value="Yes"><span>Yes</span></label>
+<label class="cv-opt"><input type="radio" name="10 Would you use a shared commissary or food hub storage prep space a pickup spot" value="Maybe"><span>Maybe</span></label>
+<label class="cv-opt"><input type="radio" name="10 Would you use a shared commissary or food hub storage prep space a pickup spot" value="No"><span>No</span></label>
+</div>
+</div>
+</fieldset>
+<fieldset class="cv-set"><legend>The event</legend>
+<div class="cv-q" id="restaurant-q11"><p class="cv-qt"><span class="cv-n">11.</span> Would you come to the event at City Hall in March?</p>
+<p class="cv-hint">Pick one.</p>
+<div class="cv-opts" role="group" aria-label="Would you come to the event at City Hall in March?">
+<label class="cv-opt"><input type="radio" name="11 Would you come to the event at City Hall in March" value="Yes"><span>Yes</span></label>
+<label class="cv-opt"><input type="radio" name="11 Would you come to the event at City Hall in March" value="Maybe"><span>Maybe</span></label>
+<label class="cv-opt"><input type="radio" name="11 Would you come to the event at City Hall in March" value="No"><span>No</span></label>
+</div>
+</div>
+<div class="cv-q" id="restaurant-q12"><p class="cv-qt"><span class="cv-n">12.</span> When could you make it?</p>
+<p class="cv-hint">Check any that fit.</p>
+<div class="cv-opts" role="group" aria-label="When could you make it?">
+<label class="cv-opt"><input type="checkbox" data-many="12 When could you make it" value="Weekday morning"><span>Weekday morning</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="12 When could you make it" value="Weekday evening, except Wednesday"><span>Weekday evening, except Wednesday</span></label>
+<label class="cv-opt"><input type="checkbox" data-many="12 When could you make it" value="Saturday evening"><span>Saturday evening</span></label>
+<input type="hidden" name="12 When could you make it" value="">
+</div>
+<div class="cv-other"><label for="restaurant-q12-other">Or name the day and time that suits you best:</label><input id="restaurant-q12-other" name="12 When could you make it - write-in" type="text" autocomplete="off"></div>
+</div>
+<div class="cv-q" id="restaurant-q13"><p class="cv-qt"><span class="cv-n">13.</span> If there&#x27;s a tasting, would you cook a small sample with local ingredients?</p>
+<p class="cv-hint">Pick one.</p>
+<div class="cv-opts" role="group" aria-label="If there&#x27;s a tasting, would you cook a small sample with local ingredients?">
+<label class="cv-opt"><input type="radio" name="13 If theres a tasting would you cook a small sample with local ingredients" value="Yes"><span>Yes</span></label>
+<label class="cv-opt"><input type="radio" name="13 If theres a tasting would you cook a small sample with local ingredients" value="Maybe"><span>Maybe</span></label>
+<label class="cv-opt"><input type="radio" name="13 If theres a tasting would you cook a small sample with local ingredients" value="No"><span>No</span></label>
+</div>
+</div>
+<div class="cv-q" id="restaurant-q14"><p class="cv-qt"><span class="cv-n">14.</span> Who else should be there? Give us names, and a phone or email if you have one.</p>
+<textarea name="14 Who else should be there" rows="3" aria-label="Who else should be there? Give us names, and a phone or email if you have one."></textarea>
+</div>
+<div class="cv-q" id="restaurant-q15"><p class="cv-qt"><span class="cv-n">15.</span> OK if we give your name and business to the farmers who come?</p>
+<p class="cv-hint">Pick one.</p>
+<div class="cv-opts" role="group" aria-label="OK if we give your name and business to the farmers who come?">
+<label class="cv-opt"><input type="radio" name="15 OK if we give your name and business to the farmers who come" value="Yes"><span>Yes</span></label>
+<label class="cv-opt"><input type="radio" name="15 OK if we give your name and business to the farmers who come" value="No"><span>No</span></label>
+</div>
+</div>
+<div class="cv-q" id="restaurant-q16"><p class="cv-qt"><span class="cv-n">16.</span> Want Duval Local Harvest to get in touch about buying from local farms?</p>
+<p class="cv-hint">Up to you.</p>
+<div class="cv-opts" role="group" aria-label="Want Duval Local Harvest to get in touch about buying from local farms?">
+<label class="cv-opt"><input type="radio" name="16 Want Duval Local Harvest to get in touch about buying from local farms" value="Yes"><span>Yes</span></label>
+<label class="cv-opt"><input type="radio" name="16 Want Duval Local Harvest to get in touch about buying from local farms" value="No"><span>No</span></label>
+</div>
+</div>
+</fieldset>
+<p class="cv-err" role="alert" hidden></p>
+<button class="cv-send" type="submit">Send it in</button>
+<p class="cv-foot">Questions? Email <a href="mailto:info@duvallocalharvest.com">info@duvallocalharvest.com</a> or call <a href="tel:+19046444769">(904) 644-GROW</a>.</p>
+</form>
+
+  <div class="cv-done" id="cv-done" hidden tabindex="-1">
+    <h2>Got it. Thank you.</h2>
+    <p>Your answers are in. Know another farm or restaurant that should be there? Send them this page.</p>
+    <p style="margin-top:16px"><button class="cv-again" type="button" id="cv-again">Send another form</button></p>
+  </div>
+
+  <p class="cv-home">This page is hosted by <a href="/">Duval Local Harvest</a> for the Duval Food Policy Council.</p>
+</main>
+<script>
+(function(){
+  var kinds = ['farm','restaurant'];
+  var done = document.getElementById('cv-done');
+
+  function show(kind){
+    kinds.forEach(function(k){
+      var on = (k === kind);
+      document.getElementById('form-' + k).hidden = !on;
+      document.getElementById('tab-' + k).setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  kinds.forEach(function(k){
+    document.getElementById('tab-' + k).addEventListener('click', function(){
+      show(k);
+      if(history.replaceState){ history.replaceState(null, '', '#' + k); }
+      document.getElementById('form-' + k).scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  // Links from the Join section arrive as /convening/#farm or /convening/#restaurant.
+  function fromHash(){
+    if(!done.hidden){ return; } // already sent: leave the thank-you up
+    var h = (location.hash || '').replace('#','');
+    if(kinds.indexOf(h) !== -1){ show(h); }
+  }
+  fromHash();
+  window.addEventListener('hashchange', fromHash);
+  document.getElementById('cv-again').addEventListener('click', function(){
+    if(history.replaceState){ history.replaceState(null, '', '/convening/'); }
+    window.location.reload();
+  });
+
+  kinds.forEach(function(k){
+    var form = document.getElementById('form-' + k);
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var err = form.querySelector('.cv-err');
+      var btn = form.querySelector('.cv-send');
+      function fail(msg, focusEl){
+        err.textContent = msg; err.hidden = false;
+        if(focusEl){ focusEl.focus(); }
+        err.scrollIntoView({behavior:'smooth', block:'center'});
+      }
+      err.hidden = true;
+      var name = form.elements['Your name'], email = form.elements['Email'], phone = form.elements['Phone'];
+      if(!name.value.trim()){ return fail('Please add your name so we know who this is from.', name); }
+      if(!email.value.trim() && !phone.value.trim()){ return fail('Please add an email or a phone number so we can reach you about the date.', email); }
+      if(email.value.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value.trim())){ return fail('That email doesn\u2019t look right. Please check it.', email); }
+
+      // Gather each "check any that fit" question into one answer.
+      var groups = {};
+      Array.prototype.forEach.call(form.querySelectorAll('input[type=checkbox][data-many]'), function(box){
+        var key = box.getAttribute('data-many');
+        if(!groups[key]){ groups[key] = []; }
+        if(box.checked){ groups[key].push(box.value); }
+      });
+      Object.keys(groups).forEach(function(key){ form.elements[key].value = groups[key].join('; '); });
+
+      var label = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Sending\u2026';
+      var body = new URLSearchParams(new FormData(form)).toString();
+      fetch('/convening/', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:body })
+      .then(function(res){
+        if(!res.ok){ throw new Error(res.status); }
+        form.reset(); btn.disabled = false; btn.textContent = label;
+        kinds.forEach(function(x){ document.getElementById('form-' + x).hidden = true; });
+        document.querySelector('.cv-tabs').hidden = true;
+        document.getElementById('cv-pick').hidden = true;
+        done.hidden = false; done.focus();
+        done.scrollIntoView({behavior:'smooth', block:'center'});
+      })
+      .catch(function(){
+        btn.disabled = false; btn.textContent = label;
+        fail('That didn\u2019t send. Please try again, or email info@duvallocalharvest.com.', null);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
